@@ -34,6 +34,10 @@ Trackpad: zwei Finger wischen bewegt, spreizen zoomt, klicken und ziehen dreht. 
 
 `sim.fall('weiche')` löst einen von 17 Störfällen aus (Liste `FAELLE` in `engine.js`). Mit `alltag: 1` treten sie zufällig auf. Häufigkeit und Dauer sind geschätzt. Mit `hilfe: true` löst das Personal Verklemmungen nach 20 Minuten von Hand.
 
+## Ergebnis des Langzeitlaufs
+
+7800 Betriebstage, davon 4800 (40 Winter) mit zufälligen Störfällen. Mittlere Wartezeit am Spitzentag 17.6 statt 5.9 Minuten, an Spitzentagen ohne schweren Fall 13.1, am normalen Wintertag 6.3 statt 2.2. Die Zahlen hängen von den geschätzten Häufigkeiten ab.
+
 ## Prüfungen und Rechenläufe
 
 ```
@@ -43,6 +47,7 @@ npm run varianten                       # Varianten im Vergleich
 node werkzeuge/fin.js spitze            # 10 Tage je Fall (auch winter, sommer)
 node werkzeuge/saison.js 40 100 lauf.jsonl   # Langzeitlauf, etwa 2 Stunden, fortsetzbar
 node werkzeuge/auswerten.js lauf.jsonl      # Langzeitlauf auswerten
+node werkzeuge/stoerfaelle.js 100         # Varianten an Spitzentagen mit Störfällen, 12 Minuten
 node werkzeuge/ergebnis-bauen.js        # Ergebnisse in die Seite übernehmen
 node werkzeuge/screenshots.js           # braucht Playwright
 ```
@@ -54,7 +59,7 @@ node werkzeuge/screenshots.js           # braucht Playwright
 | Segnes bis Nagens Sura | 2.9 min | 3.8 min |
 | Personen pro Stunde, Sektion 1 | 1500 | rund 1400, mit getrennten Einstiegsplätzen rund 1020 |
 
-Bekannte Grenze: Bei 130 Prozent Andrang und 45 s Türzeit kann das Modell auch mit Rückstauschutz lange stehen bleiben. Niemand löst eine Verklemmung von Hand.
+Bekannte Grenze: Bei 130 Prozent Andrang und 45 s Türzeit kann das Modell auch mit Rückstauschutz lange stehen bleiben. Nur mit `hilfe: true` löst das Personal Verklemmungen.
 
 ## Gelände neu erzeugen
 
