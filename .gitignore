@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+__pycache__/
+gelaende/raw_*.npy
+gelaende/tex_*.png
+gelaende/t.png
+werkzeuge/bilder/

@@ -1,0 +1,1 @@
+const x=JSON.parse(process.argv[2]),FX=require(process.argv[3]||'../web/engine.js');const o=[];for(const seed of [1,2,3]){const s=new FX.Sim({tag:'spitze',gaeste:2.2,seed,...x});s.run(9.5*3600);const p=s.R[0].pUp;s.run(10.5*3600);const q=s.R[0].pUp;s.run(11.5*3600);o.push(q-p,s.R[0].pUp-q)}console.log(process.argv[2],process.argv[3]||'v2',o.join(' '))

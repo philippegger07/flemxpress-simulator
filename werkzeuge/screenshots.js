@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const srv=http.createServer((q,r)=>{const f=path.join(__dirname,'../web',q.url==='/'?'index.html':q.url);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript'}[path.extname(f)]||''});r.end(d)})}).listen(8124);
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1280,height:820}});p.on('console',m=>{if(m.type()=='error')console.log('ERR',m.text())});p.on('pageerror',e=>console.log('PE',e.message,e.stack));
+await p.goto('http://localhost:8124/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.APP&&APP.sc);await p.waitForTimeout(1500);
+const cam=()=>p.evaluate(()=>[APP.sc.tg.x,APP.sc.tg.z,APP.sc.r,APP.sc.az,APP.sc.el].map(x=>+x.toFixed(2)).join(' '));
+await p.evaluate(()=>{APP.sc.sofort=true});await p.screenshot({path:__dirname+'/bilder/n_ges.png'});
+console.log('start',await cam());await p.mouse.move(700,350);await p.mouse.wheel(60,30);await p.waitForTimeout(300);console.log('wisch',await cam());
+await p.evaluate(()=>{const c=document.getElementById('cv');for(let i=0;i<20;i++)c.dispatchEvent(new WheelEvent('wheel',{deltaY:-6,ctrlKey:true,clientX:700,clientY:350,cancelable:true,bubbles:true}))});console.log('spreiz',await cam());
+await p.mouse.down();await p.mouse.move(760,380,{steps:4});await p.mouse.up();console.log('dreh',await cam());console.log('scrollY',await p.evaluate(()=>scrollY));
+await p.evaluate(()=>document.querySelectorAll('.tag')[0].onclick());await p.waitForTimeout(2500);await p.screenshot({path:__dirname+'/bilder/n_flims.png'});
+const pos=await p.evaluate(()=>{const s=APP.sc,b=document.getElementById('cv').getBoundingClientRect();for(const q of APP.sim.cab){const k=s.kab(q);if(k[2]&&k[0]>300&&k[0]<900&&k[1]>150&&k[1]<450)return[k[0]+b.left,k[1]+b.top+8]}});console.log('kab',pos);if(pos){await p.mouse.click(...pos);await p.waitForTimeout(2000);console.log('folgt',await p.evaluate(()=>!!APP.sc.follow),await p.textContent('#gond'));await p.screenshot({path:__dirname+'/bilder/n_mit.png'})}
+await p.click('#ges');await p.click('#pres button:nth-child(5)');await p.evaluate(()=>{const s=APP.sim;while(s.t<12.6*3600)s.step()});await p.waitForTimeout(2500);await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:__dirname+'/bilder/n_stau.png'});
+await p.evaluate(()=>document.querySelectorAll('.tag')[3].onclick());await p.waitForTimeout(2500);await p.screenshot({path:__dirname+'/bilder/n_seg.png'});await p.screenshot({path:__dirname+'/bilder/n_voll.png',fullPage:true});
+await p.setViewportSize({width:390,height:800});await p.waitForTimeout(2500);await p.screenshot({path:__dirname+'/bilder/n_mob.png',fullPage:true});console.log('w',await p.evaluate(()=>document.documentElement.scrollWidth));
+await b.close();srv.close()})()

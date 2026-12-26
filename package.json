@@ -1,0 +1,12 @@
+{
+  "name": "flemxpress-simulator",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Betriebssimulation der Ropetaxi-Seilbahn FlemXpress in Flims",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --directory web",
+    "test": "node werkzeuge/val.js inv && node werkzeuge/val.js zeit && node werkzeuge/kapazitaet.js {}",
+    "fuzz": "node werkzeuge/fuzz.js",
+    "varianten": "node werkzeuge/oat.js"
+  }
+}

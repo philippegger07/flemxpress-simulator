@@ -1,0 +1,1515 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2811808,
+     46.8343232,
+     1099.6
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 0,
+    "ost_lv95": 2740557.7,
+    "nord_lv95": 1188670.2,
+    "lat": 46.8343232,
+    "lon": 9.2811808,
+    "oberkante_muem": 1099.6,
+    "hoehe_ueber_grund_m": 6.2,
+    "boden_muem": 1093.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2809748,
+     46.8345092,
+     1099.6
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 1,
+    "distanz_horizontal_m": 26.0,
+    "ost_lv95": 2740541.5,
+    "nord_lv95": 1188690.5,
+    "lat": 46.8345092,
+    "lon": 9.2809748,
+    "oberkante_muem": 1099.6,
+    "hoehe_ueber_grund_m": 3.4,
+    "boden_muem": 1096.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2800208,
+     46.8353686,
+     1141.3
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 2,
+    "distanz_horizontal_m": 146.1,
+    "ost_lv95": 2740466.5,
+    "nord_lv95": 1188784.3,
+    "lat": 46.8353686,
+    "lon": 9.2800208,
+    "oberkante_muem": 1141.3,
+    "hoehe_ueber_grund_m": 33.4,
+    "boden_muem": 1107.9
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.278357,
+     46.8368665,
+     1179
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 3,
+    "distanz_horizontal_m": 355.5,
+    "ost_lv95": 2740335.7,
+    "nord_lv95": 1188947.8,
+    "lat": 46.8368665,
+    "lon": 9.278357,
+    "oberkante_muem": 1179,
+    "hoehe_ueber_grund_m": 30.5,
+    "boden_muem": 1148.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2765723,
+     46.8384734,
+     1208.3
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 4,
+    "distanz_horizontal_m": 580.1,
+    "ost_lv95": 2740195.4,
+    "nord_lv95": 1189123.2,
+    "lat": 46.8384734,
+    "lon": 9.2765723,
+    "oberkante_muem": 1208.3,
+    "hoehe_ueber_grund_m": 31.8,
+    "boden_muem": 1176.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2739504,
+     46.8408352,
+     1231.2
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 5,
+    "distanz_horizontal_m": 910.1,
+    "ost_lv95": 2739989.3,
+    "nord_lv95": 1189381,
+    "lat": 46.8408352,
+    "lon": 9.2739504,
+    "oberkante_muem": 1231.2,
+    "hoehe_ueber_grund_m": 20,
+    "boden_muem": 1211.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2722647,
+     46.8423532,
+     1321.8
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 6,
+    "distanz_horizontal_m": 1122.3,
+    "ost_lv95": 2739856.8,
+    "nord_lv95": 1189546.7,
+    "lat": 46.8423532,
+    "lon": 9.2722647,
+    "oberkante_muem": 1321.8,
+    "hoehe_ueber_grund_m": 25.9,
+    "boden_muem": 1295.9
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2705407,
+     46.8439041,
+     1389.2
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 7,
+    "distanz_horizontal_m": 1339.1,
+    "ost_lv95": 2739721.3,
+    "nord_lv95": 1189716,
+    "lat": 46.8439041,
+    "lon": 9.2705407,
+    "oberkante_muem": 1389.2,
+    "hoehe_ueber_grund_m": 25.1,
+    "boden_muem": 1364.1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2685608,
+     46.8456868,
+     1429.4
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 8,
+    "distanz_horizontal_m": 1588.3,
+    "ost_lv95": 2739565.7,
+    "nord_lv95": 1189910.6,
+    "lat": 46.8456868,
+    "lon": 9.2685608,
+    "oberkante_muem": 1429.4,
+    "hoehe_ueber_grund_m": 24.7,
+    "boden_muem": 1404.7
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2679869,
+     46.8462035,
+     1428.4
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Stütze",
+    "nr": 9,
+    "distanz_horizontal_m": 1660.5,
+    "ost_lv95": 2739520.6,
+    "nord_lv95": 1189967,
+    "lat": 46.8462035,
+    "lon": 9.2679869,
+    "oberkante_muem": 1428.4,
+    "hoehe_ueber_grund_m": 16.4,
+    "boden_muem": 1412.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2675135,
+     46.8466285,
+     1428.4
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 1720.0,
+    "ost_lv95": 2739483.4,
+    "nord_lv95": 1190013.4,
+    "lat": 46.8466285,
+    "lon": 9.2675135,
+    "oberkante_muem": 1428.4,
+    "hoehe_ueber_grund_m": 6.4,
+    "boden_muem": 1422.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.2811808,
+      46.8343232,
+      1099.6
+     ],
+     [
+      9.2809748,
+      46.8345092,
+      1099.6
+     ],
+     [
+      9.2800208,
+      46.8353686,
+      1141.3
+     ],
+     [
+      9.278357,
+      46.8368665,
+      1179
+     ],
+     [
+      9.2765723,
+      46.8384734,
+      1208.3
+     ],
+     [
+      9.2739504,
+      46.8408352,
+      1231.2
+     ],
+     [
+      9.2722647,
+      46.8423532,
+      1321.8
+     ],
+     [
+      9.2705407,
+      46.8439041,
+      1389.2
+     ],
+     [
+      9.2685608,
+      46.8456868,
+      1429.4
+     ],
+     [
+      9.2679869,
+      46.8462035,
+      1428.4
+     ],
+     [
+      9.2675135,
+      46.8466285,
+      1428.4
+     ]
+    ]
+   },
+   "properties": {
+    "sektion": 1,
+    "name": "Flims – Foppa"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2675148,
+     46.8466276,
+     1432.1
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 0,
+    "ost_lv95": 2739483.5,
+    "nord_lv95": 1190013.3,
+    "lat": 46.8466276,
+    "lon": 9.2675148,
+    "oberkante_muem": 1432.1,
+    "hoehe_ueber_grund_m": 7.6,
+    "boden_muem": 1424.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2673298,
+     46.8467413,
+     1428.9
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Stütze",
+    "nr": 10,
+    "distanz_horizontal_m": 18.9,
+    "ost_lv95": 2739469.1,
+    "nord_lv95": 1190025.6,
+    "lat": 46.8467413,
+    "lon": 9.2673298,
+    "oberkante_muem": 1428.9,
+    "hoehe_ueber_grund_m": 7.8,
+    "boden_muem": 1421.1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2650524,
+     46.8481462,
+     1410.9
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Stütze",
+    "nr": 11,
+    "distanz_horizontal_m": 252.5,
+    "ost_lv95": 2739291.8,
+    "nord_lv95": 1190177.7,
+    "lat": 46.8481462,
+    "lon": 9.2650524,
+    "oberkante_muem": 1410.9,
+    "hoehe_ueber_grund_m": 13.5,
+    "boden_muem": 1397.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2630716,
+     46.8493682,
+     1447.5
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Stütze",
+    "nr": 12,
+    "distanz_horizontal_m": 455.7,
+    "ost_lv95": 2739137.6,
+    "nord_lv95": 1190310,
+    "lat": 46.8493682,
+    "lon": 9.2630716,
+    "oberkante_muem": 1447.5,
+    "hoehe_ueber_grund_m": 13.9,
+    "boden_muem": 1433.6
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2603532,
+     46.8510456,
+     1492.2
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Stütze",
+    "nr": 13,
+    "distanz_horizontal_m": 734.6,
+    "ost_lv95": 2738926,
+    "nord_lv95": 1190491.6,
+    "lat": 46.8510456,
+    "lon": 9.2603532,
+    "oberkante_muem": 1492.2,
+    "hoehe_ueber_grund_m": 30.6,
+    "boden_muem": 1461.6
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2575692,
+     46.8527635,
+     1542.6
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Stütze",
+    "nr": 14,
+    "distanz_horizontal_m": 1020.1,
+    "ost_lv95": 2738709.3,
+    "nord_lv95": 1190677.6,
+    "lat": 46.8527635,
+    "lon": 9.2575692,
+    "oberkante_muem": 1542.6,
+    "hoehe_ueber_grund_m": 32.4,
+    "boden_muem": 1510.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2545036,
+     46.8546531,
+     1583.5
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Stütze",
+    "nr": 15,
+    "distanz_horizontal_m": 1334.4,
+    "ost_lv95": 2738470.7,
+    "nord_lv95": 1190882.2,
+    "lat": 46.8546531,
+    "lon": 9.2545036,
+    "oberkante_muem": 1583.5,
+    "hoehe_ueber_grund_m": 21,
+    "boden_muem": 1562.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2524272,
+     46.8559341,
+     1608.6
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Stütze",
+    "nr": 16,
+    "distanz_horizontal_m": 1547.4,
+    "ost_lv95": 2738309.1,
+    "nord_lv95": 1191020.9,
+    "lat": 46.8559341,
+    "lon": 9.2524272,
+    "oberkante_muem": 1608.6,
+    "hoehe_ueber_grund_m": 27.5,
+    "boden_muem": 1581.1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2514944,
+     46.8565094,
+     1619
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Stütze",
+    "nr": 17,
+    "distanz_horizontal_m": 1643.1,
+    "ost_lv95": 2738236.5,
+    "nord_lv95": 1191083.2,
+    "lat": 46.8565094,
+    "lon": 9.2514944,
+    "oberkante_muem": 1619,
+    "hoehe_ueber_grund_m": 19.8,
+    "boden_muem": 1599.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2506232,
+     46.8570469,
+     1621.3
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 1732.4,
+    "ost_lv95": 2738168.7,
+    "nord_lv95": 1191141.4,
+    "lat": 46.8570469,
+    "lon": 9.2506232,
+    "oberkante_muem": 1621.3,
+    "hoehe_ueber_grund_m": 6.3,
+    "boden_muem": 1615.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.2675148,
+      46.8466276,
+      1432.1
+     ],
+     [
+      9.2673298,
+      46.8467413,
+      1428.9
+     ],
+     [
+      9.2650524,
+      46.8481462,
+      1410.9
+     ],
+     [
+      9.2630716,
+      46.8493682,
+      1447.5
+     ],
+     [
+      9.2603532,
+      46.8510456,
+      1492.2
+     ],
+     [
+      9.2575692,
+      46.8527635,
+      1542.6
+     ],
+     [
+      9.2545036,
+      46.8546531,
+      1583.5
+     ],
+     [
+      9.2524272,
+      46.8559341,
+      1608.6
+     ],
+     [
+      9.2514944,
+      46.8565094,
+      1619
+     ],
+     [
+      9.2506232,
+      46.8570469,
+      1621.3
+     ]
+    ]
+   },
+   "properties": {
+    "sektion": 2,
+    "name": "Foppa – Startgels"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2506016,
+     46.857067,
+     1621.5
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 0,
+    "ost_lv95": 2738167,
+    "nord_lv95": 1191143.6,
+    "lat": 46.857067,
+    "lon": 9.2506016,
+    "oberkante_muem": 1621.5,
+    "hoehe_ueber_grund_m": 6.3,
+    "boden_muem": 1615.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2504239,
+     46.8572435,
+     1619.1
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Stütze",
+    "nr": 18,
+    "distanz_horizontal_m": 23.8,
+    "ost_lv95": 2738153,
+    "nord_lv95": 1191162.9,
+    "lat": 46.8572435,
+    "lon": 9.2504239,
+    "oberkante_muem": 1619.1,
+    "hoehe_ueber_grund_m": 6.2,
+    "boden_muem": 1612.9
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2492812,
+     46.8583683,
+     1664.9
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Stütze",
+    "nr": 19,
+    "distanz_horizontal_m": 176.3,
+    "ost_lv95": 2738063,
+    "nord_lv95": 1191285.9,
+    "lat": 46.8583683,
+    "lon": 9.2492812,
+    "oberkante_muem": 1664.9,
+    "hoehe_ueber_grund_m": 25.3,
+    "boden_muem": 1639.6
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2475354,
+     46.8600866,
+     1765.2
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Stütze",
+    "nr": 20,
+    "distanz_horizontal_m": 409.1,
+    "ost_lv95": 2737925.5,
+    "nord_lv95": 1191473.8,
+    "lat": 46.8600866,
+    "lon": 9.2475354,
+    "oberkante_muem": 1765.2,
+    "hoehe_ueber_grund_m": 36.5,
+    "boden_muem": 1728.7
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2457464,
+     46.8618488,
+     1860.7
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Stütze",
+    "nr": 21,
+    "distanz_horizontal_m": 647.8,
+    "ost_lv95": 2737784.6,
+    "nord_lv95": 1191666.5,
+    "lat": 46.8618488,
+    "lon": 9.2457464,
+    "oberkante_muem": 1860.7,
+    "hoehe_ueber_grund_m": 23.9,
+    "boden_muem": 1836.8
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2432258,
+     46.8643314,
+     1980.6
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Stütze",
+    "nr": 22,
+    "distanz_horizontal_m": 984.1,
+    "ost_lv95": 2737586.1,
+    "nord_lv95": 1191938,
+    "lat": 46.8643314,
+    "lon": 9.2432258,
+    "oberkante_muem": 1980.6,
+    "hoehe_ueber_grund_m": 26.7,
+    "boden_muem": 1953.9
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2423406,
+     46.8652029,
+     2036.6
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Stütze",
+    "nr": 23,
+    "distanz_horizontal_m": 1102.2,
+    "ost_lv95": 2737516.4,
+    "nord_lv95": 1192033.3,
+    "lat": 46.8652029,
+    "lon": 9.2423406,
+    "oberkante_muem": 2036.6,
+    "hoehe_ueber_grund_m": 12.3,
+    "boden_muem": 2024.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2408382,
+     46.8666815,
+     2090.3
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Stütze",
+    "nr": 24,
+    "distanz_horizontal_m": 1302.6,
+    "ost_lv95": 2737398.1,
+    "nord_lv95": 1192195,
+    "lat": 46.8666815,
+    "lon": 9.2408382,
+    "oberkante_muem": 2090.3,
+    "hoehe_ueber_grund_m": 19.1,
+    "boden_muem": 2071.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2402794,
+     46.867232,
+     2097.6
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Stütze",
+    "nr": 25,
+    "distanz_horizontal_m": 1377.1,
+    "ost_lv95": 2737354.1,
+    "nord_lv95": 1192255.2,
+    "lat": 46.867232,
+    "lon": 9.2402794,
+    "oberkante_muem": 2097.6,
+    "hoehe_ueber_grund_m": 10.7,
+    "boden_muem": 2086.9
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2401194,
+     46.8673892,
+     2101
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 1398.4,
+    "ost_lv95": 2737341.5,
+    "nord_lv95": 1192272.4,
+    "lat": 46.8673892,
+    "lon": 9.2401194,
+    "oberkante_muem": 2101,
+    "hoehe_ueber_grund_m": 7.5,
+    "boden_muem": 2093.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.2506016,
+      46.857067,
+      1621.5
+     ],
+     [
+      9.2504239,
+      46.8572435,
+      1619.1
+     ],
+     [
+      9.2492812,
+      46.8583683,
+      1664.9
+     ],
+     [
+      9.2475354,
+      46.8600866,
+      1765.2
+     ],
+     [
+      9.2457464,
+      46.8618488,
+      1860.7
+     ],
+     [
+      9.2432258,
+      46.8643314,
+      1980.6
+     ],
+     [
+      9.2423406,
+      46.8652029,
+      2036.6
+     ],
+     [
+      9.2408382,
+      46.8666815,
+      2090.3
+     ],
+     [
+      9.2402794,
+      46.867232,
+      2097.6
+     ],
+     [
+      9.2401194,
+      46.8673892,
+      2101
+     ]
+    ]
+   },
+   "properties": {
+    "sektion": 3,
+    "name": "Startgels – Segnes"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2399012,
+     46.8674161,
+     2101
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 0,
+    "ost_lv95": 2737324.8,
+    "nord_lv95": 1192275,
+    "lat": 46.8674161,
+    "lon": 9.2399012,
+    "oberkante_muem": 2101,
+    "hoehe_ueber_grund_m": 7.5,
+    "boden_muem": 2093.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2396972,
+     46.8673167,
+     2097.6
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "typ": "Stütze",
+    "nr": 26,
+    "distanz_horizontal_m": 19.1,
+    "ost_lv95": 2737309.5,
+    "nord_lv95": 1192263.6,
+    "lat": 46.8673167,
+    "lon": 9.2396972,
+    "oberkante_muem": 2097.6,
+    "hoehe_ueber_grund_m": 6.3,
+    "boden_muem": 2091.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2396292,
+     46.8672845,
+     2098.5
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "typ": "Stütze",
+    "nr": 27,
+    "distanz_horizontal_m": 25.4,
+    "ost_lv95": 2737304.4,
+    "nord_lv95": 1192259.9,
+    "lat": 46.8672845,
+    "lon": 9.2396292,
+    "oberkante_muem": 2098.5,
+    "hoehe_ueber_grund_m": 6.2,
+    "boden_muem": 2092.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2370115,
+     46.8660165,
+     2199.5
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "typ": "Stütze",
+    "nr": 28,
+    "distanz_horizontal_m": 269.7,
+    "ost_lv95": 2737108.1,
+    "nord_lv95": 1192114.4,
+    "lat": 46.8660165,
+    "lon": 9.2370115,
+    "oberkante_muem": 2199.5,
+    "hoehe_ueber_grund_m": 9.8,
+    "boden_muem": 2189.7
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2369275,
+     46.8659755,
+     2201.1
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "typ": "Stütze",
+    "nr": 29,
+    "distanz_horizontal_m": 277.6,
+    "ost_lv95": 2737101.8,
+    "nord_lv95": 1192109.7,
+    "lat": 46.8659755,
+    "lon": 9.2369275,
+    "oberkante_muem": 2201.1,
+    "hoehe_ueber_grund_m": 10.9,
+    "boden_muem": 2190.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2365848,
+     46.86581,
+     2198.5
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "typ": "Stütze",
+    "nr": 30,
+    "distanz_horizontal_m": 309.5,
+    "ost_lv95": 2737076.1,
+    "nord_lv95": 1192090.7,
+    "lat": 46.86581,
+    "lon": 9.2365848,
+    "oberkante_muem": 2198.5,
+    "hoehe_ueber_grund_m": 9.3,
+    "boden_muem": 2189.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2361434,
+     46.8655956,
+     2190.1
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "typ": "Stütze",
+    "nr": 31,
+    "distanz_horizontal_m": 350.8,
+    "ost_lv95": 2737043,
+    "nord_lv95": 1192066.1,
+    "lat": 46.8655956,
+    "lon": 9.2361434,
+    "oberkante_muem": 2190.1,
+    "hoehe_ueber_grund_m": 7.3,
+    "boden_muem": 2182.8
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2358954,
+     46.8654762,
+     2192.3
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 373.9,
+    "ost_lv95": 2737024.4,
+    "nord_lv95": 1192052.4,
+    "lat": 46.8654762,
+    "lon": 9.2358954,
+    "oberkante_muem": 2192.3,
+    "hoehe_ueber_grund_m": 6.3,
+    "boden_muem": 2186.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.2399012,
+      46.8674161,
+      2101
+     ],
+     [
+      9.2396972,
+      46.8673167,
+      2097.6
+     ],
+     [
+      9.2396292,
+      46.8672845,
+      2098.5
+     ],
+     [
+      9.2370115,
+      46.8660165,
+      2199.5
+     ],
+     [
+      9.2369275,
+      46.8659755,
+      2201.1
+     ],
+     [
+      9.2365848,
+      46.86581,
+      2198.5
+     ],
+     [
+      9.2361434,
+      46.8655956,
+      2190.1
+     ],
+     [
+      9.2358954,
+      46.8654762,
+      2192.3
+     ]
+    ]
+   },
+   "properties": {
+    "sektion": 4,
+    "name": "Segnes – Nagens Sura"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2404961,
+     46.867826,
+     2099.8
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 0,
+    "ost_lv95": 2737369.1,
+    "nord_lv95": 1192321.6,
+    "lat": 46.867826,
+    "lon": 9.2404961,
+    "oberkante_muem": 2099.8,
+    "hoehe_ueber_grund_m": 6.3,
+    "boden_muem": 2093.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2407789,
+     46.8680429,
+     2097.5
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 32,
+    "distanz_horizontal_m": 32.3,
+    "ost_lv95": 2737390.1,
+    "nord_lv95": 1192346.2,
+    "lat": 46.8680429,
+    "lon": 9.2407789,
+    "oberkante_muem": 2097.5,
+    "hoehe_ueber_grund_m": 7.8,
+    "boden_muem": 2089.7
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2410684,
+     46.8682651,
+     2097.2
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 33,
+    "distanz_horizontal_m": 65.5,
+    "ost_lv95": 2737411.6,
+    "nord_lv95": 1192371.4,
+    "lat": 46.8682651,
+    "lon": 9.2410684,
+    "oberkante_muem": 2097.2,
+    "hoehe_ueber_grund_m": 10.4,
+    "boden_muem": 2086.8
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2433481,
+     46.8700116,
+     2033.1
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 34,
+    "distanz_horizontal_m": 326.1,
+    "ost_lv95": 2737580.9,
+    "nord_lv95": 1192569.5,
+    "lat": 46.8700116,
+    "lon": 9.2433481,
+    "oberkante_muem": 2033.1,
+    "hoehe_ueber_grund_m": 25.7,
+    "boden_muem": 2007.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2459902,
+     46.8720357,
+     2070.8
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 35,
+    "distanz_horizontal_m": 628.1,
+    "ost_lv95": 2737777.1,
+    "nord_lv95": 1192799.1,
+    "lat": 46.8720357,
+    "lon": 9.2459902,
+    "oberkante_muem": 2070.8,
+    "hoehe_ueber_grund_m": 22.3,
+    "boden_muem": 2048.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2480777,
+     46.8736349,
+     2181.8
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 36,
+    "distanz_horizontal_m": 866.7,
+    "ost_lv95": 2737932.1,
+    "nord_lv95": 1192980.5,
+    "lat": 46.8736349,
+    "lon": 9.2480777,
+    "oberkante_muem": 2181.8,
+    "hoehe_ueber_grund_m": 24.5,
+    "boden_muem": 2157.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2501976,
+     46.8752588,
+     2283.9
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 37,
+    "distanz_horizontal_m": 1109.0,
+    "ost_lv95": 2738089.5,
+    "nord_lv95": 1193164.7,
+    "lat": 46.8752588,
+    "lon": 9.2501976,
+    "oberkante_muem": 2283.9,
+    "hoehe_ueber_grund_m": 25.6,
+    "boden_muem": 2258.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2523997,
+     46.8769442,
+     2385.2
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 38,
+    "distanz_horizontal_m": 1360.5,
+    "ost_lv95": 2738253,
+    "nord_lv95": 1193355.9,
+    "lat": 46.8769442,
+    "lon": 9.2523997,
+    "oberkante_muem": 2385.2,
+    "hoehe_ueber_grund_m": 27.8,
+    "boden_muem": 2357.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2544794,
+     46.8785362,
+     2502
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 39,
+    "distanz_horizontal_m": 1598.1,
+    "ost_lv95": 2738407.4,
+    "nord_lv95": 1193536.5,
+    "lat": 46.8785362,
+    "lon": 9.2544794,
+    "oberkante_muem": 2502,
+    "hoehe_ueber_grund_m": 7.7,
+    "boden_muem": 2494.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2545495,
+     46.8785909,
+     2504.1
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Stütze",
+    "nr": 40,
+    "distanz_horizontal_m": 1606.2,
+    "ost_lv95": 2738412.6,
+    "nord_lv95": 1193542.7,
+    "lat": 46.8785909,
+    "lon": 9.2545495,
+    "oberkante_muem": 2504.1,
+    "hoehe_ueber_grund_m": 7.7,
+    "boden_muem": 2496.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2547798,
+     46.8787663,
+     2506.3
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "typ": "Station",
+    "nr": "",
+    "distanz_horizontal_m": 1632.5,
+    "ost_lv95": 2738429.7,
+    "nord_lv95": 1193562.6,
+    "lat": 46.8787663,
+    "lon": 9.2547798,
+    "oberkante_muem": 2506.3,
+    "hoehe_ueber_grund_m": 6.3,
+    "boden_muem": 2500.0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.2404961,
+      46.867826,
+      2099.8
+     ],
+     [
+      9.2407789,
+      46.8680429,
+      2097.5
+     ],
+     [
+      9.2410684,
+      46.8682651,
+      2097.2
+     ],
+     [
+      9.2433481,
+      46.8700116,
+      2033.1
+     ],
+     [
+      9.2459902,
+      46.8720357,
+      2070.8
+     ],
+     [
+      9.2480777,
+      46.8736349,
+      2181.8
+     ],
+     [
+      9.2501976,
+      46.8752588,
+      2283.9
+     ],
+     [
+      9.2523997,
+      46.8769442,
+      2385.2
+     ],
+     [
+      9.2544794,
+      46.8785362,
+      2502
+     ],
+     [
+      9.2545495,
+      46.8785909,
+      2504.1
+     ],
+     [
+      9.2547798,
+      46.8787663,
+      2506.3
+     ]
+    ]
+   },
+   "properties": {
+    "sektion": 5,
+    "name": "Segnes – Ils Cugns (Cassons)"
+   }
+  }
+ ]
+}

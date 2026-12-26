@@ -1,0 +1,3 @@
+const run=require('./opt.js');let s=+process.argv[2]||1;const R=()=>{s=(s*16807)%2147483647;return s/2147483647},P=a=>a[Math.floor(R()*a.length)];
+(async()=>{let bad=0;const V=[];for(let i=0;i<44;i++)V.push({takt:P([20,24,28,34]),takt5:P([36,51.4,60]),kabinen:P([60,80,95,108,120]),seil:P([4.5,5,6]),tuer:P([15,30,45]),sofort:P([true,false]),oeko:P([true,false]),voraus:P([0,1,1.5,2]),gaeste:P([.6,1,1.3])});
+for(const [i,t] of [[0,'spitze'],[1,'winter'],[2,'sommer']]){const v=V.filter((_,j)=>j%3===i);const r=await run(v,[t],[s%100]);r.forEach((x,j)=>{const h=x[t][0].halt.reduce((a,b)=>a+b);if(h>300){bad++;console.log(t,JSON.stringify(v[j]),'halt',Math.round(h),'offen',x[t][0].offen)}})}console.log('bad',bad,'von',V.length)})()
