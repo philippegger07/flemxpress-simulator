@@ -69,8 +69,8 @@ function Szene(cv) {
   S.pos = (q, sim, dt, out) => { // Lage einer Kabine
     if (q.sec >= 0) { const r = S.rope[q.sec][q.up ? 'up' : 'dn'], R = sim.R[q.sec], x = Math.max(0, Math.min(1, (q.x + (R.stop ? 0 : R.v * dt)) / R.L)) * r.c.at(-1); let a = 0, b = r.c.length - 1; while (b - a > 1) { const m = a + b >> 1; r.c[m] <= x ? a = m : b = m; } const u = (x - r.c[a]) / (r.c[b] - r.c[a]), p = r.pts[a], n = r.pts[b]; out.set(p.x + (n.x - p.x) * u, p.y + (n.y - p.y) * u - HANG, p.z + (n.z - p.z) * u); return Math.atan2(n.x - p.x, n.z - p.z); }
     const L = S.st[q.st], p = at(q.e, Math.min(q.e.L, q.s + (q.dock ? 0 : q.v * dt * .9))); out.copy(L.W(p, RAIL - HANG)); const w = L.W([p[0] + p[2], p[1] + p[3]]); return Math.atan2(w.x - out.x, w.z - out.z); };
-  S.steht = (q, sim) => q.sec >= 0 ? !!sim.R[q.sec].stop : q.n > 0 && q.bl >= 10;
-  S.update = (sim, dt) => { S.sim = sim; S.dt = dt; sim.R.forEach((x, k) => S.lin[k].material.color.set(x.stop ? 0xffb000 : 0xd8232a));
+  S.steht = (q, sim) => q.hold > sim.t || q.st >= 0 && sim.S[q.st].halt > sim.t ? true : q.sec >= 0 ? !!sim.R[q.sec].stop : q.n > 0 && q.bl >= 10;
+  S.update = (sim, dt) => { S.sim = sim; S.dt = dt; sim.R.forEach((x, k) => S.lin[k].material.color.set(x.zu > sim.t ? 0x50565c : x.stop || x.wind > sim.t ? 0xffb000 : 0xd8232a));
     const c = sim.cab; for (let i = 0; i < NC; i++) { const q = c[i]; if (!q) { O.scale.setScalar(0); O.updateMatrix(); for (const m of [cb, cg, cg2, ch, cr]) m.setMatrixAt(i, O.matrix); continue; } const a = S.pos(q, sim, dt, hang); let da = a - (q.ang ?? a); da = Math.atan2(Math.sin(da), Math.cos(da)); q.ang = (q.ang ?? a) + da * (q.sec >= 0 ? .5 : .2); O.position.copy(hang); O.rotation.set(0, q.ang, 0); const d = cam.position.distanceTo(hang); const k = S.follow === q ? 1 : q.sec >= 0 ? Math.max(1, Math.min(11, d / 300)) : Math.max(1, Math.min(2.5, d / 700)); O.position.y -= (k - 1) * .5; O.scale.setScalar(S.follow === q && S.innen ? 0 : k); O.updateMatrix(); for (const m of [cb, cg, cg2, ch, cr]) m.setMatrixAt(i, O.matrix); cb.setColorAt(i, S.steht(q, sim) ? cy2 : q.n ? cr2 : cw); }
     for (const m of [cb, cg, cg2, ch, cr]) m.instanceMatrix.needsUpdate = true; cb.instanceColor.needsUpdate = true;
     let k = 0; O.rotation.set(0, 0, 0); O.scale.setScalar(1); sim.S.forEach((s, i) => { const L = S.st[i], e = s.g.by.plat, N = Math.min(60, s.wait), b = e.berths, p = at(e, (b[0] + b.at(-1)) / 2); for (let j = 0; j < N; j++) { const row = j / 12 | 0, col = j % 12 - 5.5, l = 3.6 + row * .9 + (j * 13 % 5) * .08, x = col * .95 + (j * 7 % 5) * .1; O.position.copy(L.W([p[0] + p[2] * x + p[3] * l, p[1] + p[3] * x - p[2] * l], .85)); O.updateMatrix(); pm.setMatrixAt(k++, O.matrix); } }); pm.count = k; pm.instanceMatrix.needsUpdate = true; };
@@ -80,6 +80,9 @@ function Szene(cv) {
   S.gesamt = () => S.look(V3(560, 1230, 560), S.R.domElement.clientWidth < 700 ? 7900 : 5400, .8, .56);
   S.zuStation = i => { const c = S.bld[i].c, L = S.st[i]; S.look(V3(c.x, L.y + 1, c.z), 62, Math.atan2(L.s, L.c) + .2, .78); };
   /* Eingabe. Trackpad: zwei Finger wischen = bewegen, spreizen = zoomen, Klick und Ziehen = drehen (auch Alt und wischen). */
+  const mitte = k => { const p = S.rope[k].up.pts; return p[p.length >> 1]; };
+  S.zuSektion = k => { const p = mitte(k), L = S.rope[k].up.L; S.look(V3(p.x, hAt(p.x, -p.z) + 20, p.z), L * 1.25, S.az, .62); };
+  S.sekt = k => { pv.copy(mitte(k)); return scr(); };
   const pt = new Map(), el = cv, tmp = V3(0, 0, 0); let pd = 0, down = null, seite = -1e9;
   const dreh = (dx, dy) => { fly = null; S.az -= dx * .005; S.el = Math.max(S.follow ? -.4 : .06, Math.min(1.5, S.el + dy * .004)); };
   const pan = (dx, dy) => { if (S.follow) return dreh(dx, dy); fly = null; const k = S.r / 900; S.tg.x -= (dx * Math.cos(S.az) + dy * Math.sin(S.az)) * k; S.tg.z -= (-dx * Math.sin(S.az) + dy * Math.cos(S.az)) * k; grenze(); };
@@ -109,6 +112,7 @@ function Szene(cv) {
   S.size = () => { const w = cv.clientWidth, h = cv.clientHeight; if (w && h) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
   const pv = V3(0, 0, 0), scr = () => { pv.project(cam); return [(pv.x + 1) / 2 * cv.clientWidth, (1 - pv.y) / 2 * cv.clientHeight, pv.z < 1]; }; S.project = i => { pv.copy(S.bld[i].c); pv.y += 16; return scr(); };
   S.nah = i => cam.position.distanceTo(S.bld[i].c); S.platz = (i, a, b) => { const e = D[i].g.by.plat, p = at(e, (e.berths[a] + e.berths[b]) / 2); pv.copy(S.st[i].W([p[0] + p[3] * 4.4, p[1] - p[2] * 4.4], .3)); return scr(); };
+  S.knoten = (i, n) => { const e = D[i].g.E.find(e => String(e.t) === String(n)), p = e.p.at(-1); pv.copy(S.st[i].W(p, 7.5)); return scr(); };
   S.kab = q => { S.pos(q, S.sim, S.dt, pv); pv.y += 1.9; return scr(); };
 }
 window.Szene = Szene;

@@ -124,7 +124,7 @@ const ARM = [{ A: 0 }, { A: 0, B: 1 }, { A: 1, B: 2 }, { A: 2, B: 3, C: 4 }, { A
 const DEFAULTS = {
   seed: 1, tag: 'spitze', gaeste: 1, von: 8, bis: 17,
   kabinen: 108, plaetze: 10, takt: 24, takt5: 51.4, seil: 6, tuer: 30, sofort: false,
-  voraus: 0, oeko: false, platz: 4, platzFlims: 5, trennung: true, schutz: true, zoegern: 0, platzBerg: 2, symmetrie: 3,
+  voraus: 0, oeko: false, platz: 4, platzFlims: 5, trennung: true, schutz: true, zoegern: 0, alltag: 0, hilfe: false, platzBerg: 2, symmetrie: 3,
   // Annahmen
   leer: 900, person: 80, a: 0.6, einstieg: 1.2, tuerzeit: 3, mu: 0.03, seilkg: 11.4, eta: 0.85, stopp: 0
 };
@@ -178,6 +178,29 @@ function guests(cfg) {
   return L.sort((a, b) => a.t - b.t);
 }
 
+/* ---------- Störfälle ----------
+   dauer in Sekunden [von, bis], rate = Fälle pro Stunde bei alltag 1. Häufigkeit und Dauer sind Annahmen. */
+const FAELLE = { // schwer = legt Teile der Bahn still; tag = Fälle pro Betriebstag
+  einstieg: { n: 'Einsteigen dauert lange', dauer: [90, 150], tag: 54, st: 0 },
+  falsch: { n: 'Falsche Tür, Kabine fährt leer', dauer: [35, 60], tag: 36, st: 0 },
+  tuer: { n: 'Tür schliesst nicht', dauer: [180, 420], tag: 6, st: 3 },
+  gruppe: { n: 'Reisecar kommt an', dauer: [0, 0], tag: 3, st: 0 },
+  kabine: { n: 'Kabine bleibt im Gleis stehen', dauer: [120, 420], tag: 4, st: 3 },
+  notstopp: { n: 'Seil stoppt wegen Sensor', dauer: [90, 480], tag: 4, k: 2 },
+  wind: { n: 'Wind, Seil fährt halb so schnell', dauer: [1800, 5400], tag: .15, k: 4, f: .5 },
+  weiche: { n: 'Weiche klemmt', dauer: [600, 1500], tag: .1, st: 3, schwer: 1 },
+  leit: { n: 'Leitsystem fällt aus', dauer: [300, 900], tag: .05, st: 3, schwer: 1 },
+  sperre: { n: 'Sturm, Sektion 5 geht zu', dauer: [2700, 7200], tag: .1, ks: [4], schwer: 1 },
+  lawine: { n: 'Lawinengefahr, Sektionen 3 bis 5 zu', dauer: [3600, 7200], tag: .04, ks: [2, 3, 4], schwer: 1 },
+  antrieb: { n: 'Antrieb defekt, Sektion 1 kriecht', dauer: [3600, 7200], tag: .02, k: 0, f: .35, schwer: 1 },
+  strom: { n: 'Stromausfall, alles steht', dauer: [600, 1800], tag: .01, st: 3, schwer: 1 },
+  bergung: { n: 'Seil steht 90 Minuten', dauer: [5400, 5400], tag: .02, k: 2, schwer: 1 },
+  kontakt: { n: 'Kabinen berühren sich', dauer: [5400, 5400], tag: .01, st: 3, schwer: 1 },
+  ansturm: { n: 'Schlechtwetter, alle wollen ins Tal', dauer: [0, 0], tag: .03, st: 3, schwer: 1 },
+  ausfall: { n: '25 Kabinen fallen aus', dauer: [0, 0], tag: .03, st: 0, schwer: 1 }
+};
+const GRUND = ['Kabine vorne: Gäste steigen ein oder aus', 'Takt: Abstand am Seil abwarten', 'Ausgleich: gleich viele Kabinen berg- und talwärts', 'Weiche ist von anderer Kabine belegt', 'Seil steht', 'Störfall vorne', 'Kabine vorne fährt gerade an'];
+
 class Sim {
   constructor(cfg) {
     const c = this.c = Object.assign({}, DEFAULTS, cfg); this.t = c.von * 3600; this.t0 = this.t; this.dt = 0.5; this.n = 0;
@@ -199,7 +222,7 @@ class Sim {
       const vmax = Math.min(c.seil, 7) * s.v / 6; const r = { k, L: s.L - 25, v: vmax, vn: vmax, up: [], dn: [], stop: 0, stopSum: 0, h: k === 4 ? c.takt5 : c.takt, kWh: 0, nUp: 0, nDn: 0, pUp: 0, pDn: 0, kW: 0 }; return r; });
     this.calib();
     this.cab = []; this.G = guests(c); this.gi = 0; this.done = []; this.ev = []; this.pend = SEC.map(() => ({ up: 0, dn: 0 }));
-    this.km = 0; this.kmLeer = 0; this.pkm = 0; this.aboard = 0; this.waitN = 0; this.jam = 0; this.hist = []; this.rz = rng(c.seed * 31 + 5); this.ereig = []; this.blk = { n: 0, s: 0, wo: [0, 0, 0, 0, 0, 0], grund: [0, 0, 0] }; this.place();
+    this.km = 0; this.kmLeer = 0; this.pkm = 0; this.aboard = 0; this.waitN = 0; this.jam = 0; this.hist = []; this.rz = rng(c.seed * 31 + 5); this.ereig = []; this.blk = { n: 0, s: 0, wo: [0, 0, 0, 0, 0, 0], grund: [0, 0, 0, 0, 0, 0, 0], gs: [0, 0, 0, 0, 0, 0, 0] }; this.faelle = []; this.offenF = []; this.rf = rng(c.seed * 97 + 3); this.place();
   }
   calib() { // Grundwiderstand je Sektion so, dass Nennbetrieb die Datenbank-Leistung ergibt
     const c = this.c, F = SEC.map((s, k) => {
@@ -225,10 +248,12 @@ class Sim {
   dist(i, j) { let T = 0; while (i !== j) { const k = NEXT[i][j]; T += SEC[k].L / SEC[k].v + 50; i = other(k, i); } return T; }
   // Darf eine Kabine jetzt von i nach d losfahren, ohne unterwegs Stau vor der Einkupplung zu erzeugen?
   admit(i, d) {
-    if (!this.c.schutz) return [];
+    if (this.zu(i, d)) return null; if (!this.c.schutz) return [];
     let a = i, T = 20; const ins = []; if (this.S[other(NEXT[i][d], i)].mov > 11 && this.S[i].mov < 9) return null;
     while (a !== d) { const k = NEXT[a][d], u = SEC[k].a === a ? 0 : 1, R = this.R[k], L = this.plan[k][u]; let f = 0; for (const x of L) { if (x > T) break; f = Math.max(f, x) + R.h; } if (f - T > (a === i ? 1.7 : 2.5) * R.h) return null; ins.push([k, u, T]); T += SEC[k].L / R.v + 50; a = other(k, a); }
     return ins; }
+  /* Leerkabinen: nicht losschicken, wenn unterwegs viele Gäste in die gleiche Richtung warten und den Platz am Seil brauchen */
+  admitL(i, d) { let a = i; while (a !== d) { const k = NEXT[a][d]; if (a > 0 && this.S[a].wait > 40) { let n = 0; for (const g of this.S[a].q) if (NEXT[a][g.d] === k) n += g.n; if (n > 40) return null; } a = other(k, a); } return this.admit(i, d); }
   book(i, d) { const x = this.admit(i, d); if (x) for (const [k, u, T] of x) { const L = this.plan[k][u]; let j = L.length; while (j > 0 && L[j - 1] > T) j--; L.splice(j, 0, T); } }
   mkplan() { // erwartete Ankunft jeder Kabine an jeder Einkupplung, die noch vor ihr liegt
     const P = this.plan = SEC.map(() => [[], []]);
@@ -238,7 +263,8 @@ class Sim {
   go(q, d) { const S = this.S[q.st]; this.book(q.st, d); this.setDest(q, d); q.mode = 'drive'; q.dock = false; q.open = 0; q.goal = 'ex' + S.secArm[NEXT[q.st][d]]; q.tl = this.t; }
   park(q) { const S = this.S[q.st]; let best = -1, f = 0; S.g.lanes.forEach((l, j) => { const e = S.g.by[l]; let n = 0; for (const o of this.cab) if (o.st === q.st && o.goal === 'park' + j) n++; if (e.cap - n > f) { f = e.cap - n; best = j; } }); if (best < 0) return false; q.goal = 'park' + best; q.mode = 'park'; q.dock = false; q.open = 0; return true; }
   arrive(q, k, up) { // Kabine wird ausgekuppelt
-    const i = up ? SEC[k].b : SEC[k].a, S = this.S[i], a = S.secArm[k], e = S.g.by['dec' + a]; q.sec = -1; q.st = i; q.cmd = undefined; q.creep = 0; q.grp = undefined; q.e = e; q.s = 0; q.v = this.R[k].v; S.V[e.i].push(q); q.mode = 'drive'; q.dock = false; q.open = 0;
+    const i = up ? SEC[k].b : SEC[k].a, S = this.S[i], a = S.secArm[k], e = S.g.by['dec' + a]; q.sec = -1; q.st = i; q.cmd = undefined; q.creep = 0; q.grp = undefined; q.e = e; q.s = 0; q.v = this.R[k].v; S.V[e.i].push(q); q.mode = 'drive'; q.dock = false; q.open = 0; q.why = '';
+    if (q.dest !== i && q.dest >= 0 && S.g.type !== 'term' && this.zu(i, q.dest)) { for (const g of q.pax) if (g.d !== i) { g.ziel = g.d; g.d = i; } q.stops = q.n ? [i] : []; this.setDest(q, i); } // Weiterfahrt gesperrt: alle aussteigen
     if (S.g.type === 'term') { q.goal = q.n ? 'unl' : 'plat'; if (!q.n) q.mode = 'idle'; return; }
     const stop = q.pax.some(g => g.d === i);
     if (stop) q.goal = 'plat';
@@ -247,11 +273,37 @@ class Sim {
   }
   toPlat(S) { let n = 0; for (const q of this.cab) if (q.st === S.i && q.goal === 'plat') n++; return n; }
   pick(i) { // Ziel für überzählige leere Kabinen: Bedarf, freie Plätze, kein Umweg durch volle Stationen
-    let b = -1, s = -1e9; for (let j = 0; j < 6; j++) if (j !== i) { let r = this.need[j] * 3 + Math.min(4, this.free[j]) - this.dist(i, j) / 200; if (!this.admit(i, j)) r -= 100; for (const a of stationsOn(i, j)) r -= 12 * Math.max(0, this.S[a].mov - 12); if (r > s) { s = r; b = j; } } return b; }
+    let b = -1, s = -1e9; for (let j = 0; j < 6; j++) if (j !== i) { let r = this.need[j] * 3 + Math.min(4, this.free[j]) - this.dist(i, j) / 200; if (!this.admitL(i, j)) r -= 100; for (const a of stationsOn(i, j)) r -= 12 * Math.max(0, this.S[a].mov - 12); if (r > s) { s = r; b = j; } } return b; }
   away(q) { this.go(q, this.pick(q.st)); }
+  /* Störfall auslösen. Findet sich noch keine passende Kabine, wird bis 15 Minuten lang weiter gesucht. */
+  fall(typ, o = {}) { const F = FAELLE[typ], D = o.dauer ?? F.dauer[0] + (F.dauer[1] - F.dauer[0]) * this.rf(); const f = { typ, n: F.n, t0: this.t, t: -1, bis: -1, D, st: o.st ?? F.st ?? -1, k: o.k ?? F.k ?? -1, q: null, auto: !!o.auto }; this.faelle.push(f); if (!this.fallAn(f)) this.offenF.push(f); return f; }
+  fallAn(f) {
+    const t = this.t, S = this.S[f.st]; let q = null; const an = () => { f.t = t; f.bis = t + f.D; return true; };
+    if (f.typ === 'gruppe') { for (let n = 60, i = 0; n > 0; i++) { const m = Math.min(n, 5 + i % 4); n -= m; S.q.push({ id: 1e6 + this.faelle.length * 100 + i, o: f.st, d: f.st === 3 ? 0 : 3, n: m, t, tb: -1, ta: -1 }); S.wait += m; this.waitN += m; this.extra = (this.extra || 0) + m; } return an(); }
+    if (f.typ === 'ansturm') { for (const [i, N] of [[3, 250], [4, 80], [5, 120]]) for (let n = N, j = 0; n > 0; j++) { const m = Math.min(n, 1 + j % 5); n -= m; S.x = 0; const Z = this.S[i]; Z.q.push({ id: 2e6 + this.faelle.length * 1000 + i * 100 + j, o: i, d: 0, n: m, t, tb: -1, ta: -1 }); Z.wait += m; this.waitN += m; this.extra = (this.extra || 0) + m; } return an(); }
+    if (f.typ === 'ausfall') { const L = this.cab.filter(q => q.st >= 0 && !q.n && q.v < .05 && (q.mode === 'park' || q.dock && q.phase === 1 && q.mode !== 'board')); let n = f.rest ?? 25; for (const x of L) { if (n <= 0) break; this.raus(x); n--; } f.rest = n; return n <= 0 && an(); }
+    const F = FAELLE[f.typ];
+    if (F.ks) { const frei = new Set(this.cab.filter(q => q.st >= 0)); for (const k of F.ks) { this.R[k].zu = t + f.D; this.R[k].frei = frei; } f.k = F.ks[0]; return an(); }
+    if (F.f) { const R = this.R[f.k]; R.wind = t + f.D; R.wf = F.f; return an(); }
+    if (f.typ === 'strom' || f.typ === 'kontakt') { this.R.forEach((R, k) => { if (f.typ === 'strom' || SEC[k].a === f.st || SEC[k].b === f.st) { R.not = t + f.D; } }); this.S.forEach(Z => { if (f.typ === 'strom' || Z === S) Z.halt = t + f.D; }); return an(); }
+    if (f.typ === 'leit') { this.leit = t + f.D; return an(); }
+    if (f.typ === 'weiche') { const n = S.g.type === 'term' ? Object.keys(S.g.inn)[0] : (S.nutz || []).length ? S.nutz[S.nutz.length - 1] : null; if (n === null || S.lock[n] && !S.lock[n].ghost) return false; S.lock[n] = { ghost: t + f.D, st: S.i, id: -1, hold: t + f.D, fall: f }; f.knoten = n; return an(); }
+    if (f.k >= 0) { const R = this.R[f.k]; R.not = t + f.D; return an(); }
+    if (f.typ === 'kabine') { for (const e of S.g.E) if (!e.kind && !e.berths) for (const x of S.V[e.i]) if (x.n && !x.dock && !(x.hold > t) && x.s > .3 && (!q || x.v > q.v)) q = x; }
+    else for (const Z of f.typ === 'falsch' && !f.auto ? this.S : [S]) if (!q) for (const x of Z.V[Z.g.by.plat.i]) if (x.dock && x.phase === 1 && !(x.hold > t) && (f.typ === 'falsch' ? !x.n && x.cmd === undefined && (S.wait > 0 || !f.auto) : x.mode === 'board' && x.n)) { q = x; f.st = Z.i; }
+    if (!q) return false; f.q = q; q.hold = t + f.D; q.fall = f; if (f.typ === 'falsch') q.leerweg = 1; return an(); }
+  raus(q) { const S = this.S[q.st], V = S.V[q.e.i]; V.splice(V.indexOf(q), 1); for (const n in S.lock) if (S.lock[n] === q) S.lock[n] = null; if (q.dest >= 0) this.addPend(q, S.i, -1); if (q.n) { for (const g of q.pax) { const d = g.ziel ?? g.d; if (d === S.i) { g.ta = this.t; this.done.push(g); this.aboard -= g.n; continue; } S.q.unshift({ id: g.id, o: S.i, d, n: g.n, t: this.t, tb: -1, ta: -1 }); g.ta = this.t; this.done.push(g); S.wait += g.n; this.waitN += g.n; this.aboard -= g.n; this.extra = (this.extra || 0) + g.n; } q.pax = []; q.n = 0; } q.weg = true; this.cab.splice(this.cab.indexOf(q), 1); this.weg = (this.weg || 0) + 1; }
+  /* Verklemmung von Hand lösen: Steht ein Seil 20 Minuten im Rückstau, nimmt das Personal alle 2 Minuten eine Kabine aus den verstopften Wendeschlaufen, leere zuerst. */
+  hand() { for (const r of this.R) if (r.stop && r.ev.st >= 0 && r.ev.d > 1200 && this.t - (r.ha || 0) > 120) { r.ha = this.t; const S = this.S[r.ev.st]; let L = []; const innen = e => !e.kind && !/^(in|out|plat)/.test(e.id); for (const e of S.g.E) if (e.kind !== 'park' && e.kind !== 'acc') for (const q of S.V[e.i]) if (!(q.hold > this.t)) L.push(q); { const I = L.filter(q => innen(q.e)), W = I.filter(q => /^loop|^w2|^b2/.test(q.e.id)); if (W.length) L = W; else if (I.length) L = I; } const q = L.find(q => !q.n && !q.dock) || L.find(q => !q.n) || L.find(q => !q.dock) || L[0]; if (q) { this.raus(q); this.handN = (this.handN || 0) + 1; } } }
+  zu(i, d) { let a = i; while (a !== d) { const k = NEXT[a][d]; if (this.R[k].zu > this.t) return true; a = other(k, a); } return false; }
+  /* Worauf wartet diese Kabine? Geht die Reihe nach vorne durch bis zur Ursache. */
+  ursache(q) { let x = q, n = 0; const seen = new Set(); while (x && !seen.has(x)) { seen.add(x); if (x.hold > this.t) return { g: 5, n, x }; if (x.dock) return { g: 0, n, x }; if (x.why === 'vor' && x.vor) { x = x.vor; n++; continue; } if (x.why === 'takt') return { g: 1, n, x }; if (x.why === 'sym') return { g: 2, n, x }; if (x.why === 'weiche') return { g: x.vor && x.vor.ghost ? 5 : 3, n, x: x.vor || x }; if (x.why === 'leit') return { g: 5, n, x }; if (x.why === 'seil' || x.why === 'zu') return { g: 4, n, x }; return { g: 6, n, x }; } return { g: 3, n, x: q }; }
   step() {
     const c = this.c, t = this.t += this.dt; this.n++;
     while (this.gi < this.G.length && this.G[this.gi].t <= t) { const g = this.G[this.gi++]; const S = this.S[g.o]; S.q.push(g); S.wait += g.n; this.waitN += g.n; }
+    if (this.offenF.length && this.n % 4 === 0) this.offenF = this.offenF.filter(f => !this.fallAn(f) && t - f.t0 < 900);
+    if (c.hilfe && this.n % 20 === 0) this.hand();
+    if (c.alltag && this.n % 20 === 0 && t < c.bis * 3600) for (const typ in FAELLE) { const F = FAELLE[typ]; if (this.rf() < F.tag * c.alltag * 10 / 32400) { if (F.k !== undefined || F.ks || F.schwer) this.fall(typ, { k: typ === 'notstopp' || typ === 'bergung' ? Math.floor(this.rf() * 5) : F.k, st: typ === 'weiche' || typ === 'kontakt' ? 1 + Math.floor(this.rf() * 3) : F.st, auto: 1 }); else { let z = this.rf() * this.S.reduce((a, S) => a + S.wait + 1, 0), i = 0; while (i < 5 && z > this.S[i].wait + 1) z -= this.S[i++].wait + 1; if (typ === 'kabine') i = 1 + Math.floor(this.rf() * 3); if (typ === 'gruppe') i = 0; this.fall(typ, { st: i, auto: 1 }); } } }
     if (this.n % 10 === 1) this.dispatch();
     for (const r of this.R) this.rope(r);
     for (const S of this.S) this.station(S);
@@ -260,8 +312,10 @@ class Sim {
   rope(r) {
     const dt = this.dt, c = this.c, k = r.k; let blocked = false, bst = -1;
     for (const d of ['up', 'dn']) { const q = r[d][0]; if (q && q.x + r.v * dt >= r.L) { const S = this.S[d === 'up' ? SEC[k].b : SEC[k].a], e = S.g.by['dec' + S.secArm[k]], V = S.V[e.i], l = V[V.length - 1]; if (l && l.s < 5.5) { blocked = true; bst = S.i; } } }
-    if (blocked) { if (!r.stop) { r.ev = { t: this.t, k, d: 0, st: bst }; } r.ev.d += dt; if (r.ev.d === 10) this.ereig.push(r.ev); r.stop = 1; r.stopSum += dt; r.kW = 0; return; } r.stop = 0;
-    if (c.oeko && this.n % 20 === 0) { // Seiltempo folgt der Last: voll bei Andrang, sonst gedrosselt, leer fast stehend
+    if (r.not > this.t) { blocked = true; bst = -1; }
+    if (blocked) { if (!r.stop || r.ev.st !== bst) { r.ev = { t: this.t, k, d: 0, st: bst }; } r.ev.d += dt; if (r.ev.d === 10) this.ereig.push(r.ev); r.stop = 1; r.stopSum += dt; r.kW = 0; return; } r.stop = 0;
+    if (r.wind) { if (r.wind > this.t) r.v = r.vn * r.wf; else { r.wind = 0; r.v = r.vn; } }
+    if (c.oeko && !r.wind && this.n % 20 === 0) { // Seiltempo folgt der Last: voll bei Andrang, sonst gedrosselt, leer fast stehend
       const z = SEC[k], load = r.up.length + r.dn.length + this.pend[k].up + this.pend[k].dn, D = this.S.reduce((a, x) => a + (x.D || 0), 0);
       const f = load === 0 ? .3 : D > 14 ? 1 : D < 7 ? .8 : r.f || .8; r.f = f; r.v += Math.max(-.5, Math.min(.5, r.vn * f - r.v)); }
     const dx = r.v * dt; let mu = 0, m = 0, nu = r.up.length, nd = r.dn.length;
@@ -271,17 +325,18 @@ class Sim {
     while (r.up[0] && r.up[0].x >= r.L) this.arrive(r.up.shift(), k, true); while (r.dn[0] && r.dn[0].x >= r.L) this.arrive(r.dn.shift(), k, false);
   }
   station(S) {
+    if (S.halt > this.t) { for (const V of S.V) for (const q of V) q.v = 0; return; }
     const g = S.g, dt = this.dt, c = this.c;
     // Weichen freigeben
-    for (const n in S.lock) { const q = S.lock[n]; if (q && (q.st !== S.i || q.clr !== n && !this.ahead(S, q, n))) { S.lock[n] = null; } }
+    for (const n in S.lock) { const q = S.lock[n]; if (q && q.ghost) { if (q.ghost < this.t) S.lock[n] = null; continue; } if (q && (q.st !== S.i || q.clr !== n && !this.ahead(S, q, n))) { S.lock[n] = null; } }
     for (const e of g.E) {
       const V = S.V[e.i];
       for (let j = 0; j < V.length; j++) {
-        const q = V[j]; if (q.dock) { q.v = 0; q.bl = 0; this.dwell(S, q, e, j); continue; }
-        if (q.n && q.v < .03) { q.bl = (q.bl || 0) + dt; if (q.bl >= 10) { const B = this.blk, l = V[j - 1], g3 = l && l.dock ? 0 : l ? 1 : 2; if (q.bl === 10) { B.n++; B.s += 10; B.wo[S.i]++; B.grund[g3]++; } else B.s += dt; } } else q.bl = 0;
+        const q = V[j]; if (q.hold > this.t && !q.dock) { q.v = 0; q.bl = 0; continue; } if (q.dock) { q.v = 0; q.bl = 0; this.dwell(S, q, e, j); continue; }
+        if (q.n && q.v < .03) { q.bl = (q.bl || 0) + dt; if (q.bl >= 10) { const B = this.blk, l = V[j - 1], g3 = this.ursache(q).g; if (q.bl === 10) { B.n++; B.s += 10; B.wo[S.i]++; B.grund[g3]++; B.gs[g3] += 10; } else { B.s += dt; B.gs[g3] += dt; } } } else q.bl = 0;
         // freie Strecke bis Hindernis oder Haltepunkt
         let d = 1e9, vm = e.vmax; const goalE = g.by[g.goals[q.goal]];
-        if (j > 0) d = V[j - 1].s - q.s - PITCH;
+        q.why = ''; if (j > 0) { d = V[j - 1].s - q.s - PITCH; q.why = 'vor'; q.vor = V[j - 1]; }
         if (e === goalE && e.kind !== 'acc') {
           const l = j > 0 ? V[j - 1].s - PITCH + .02 : 1e9; let tgt = -1;
           if (e.berths) { const Bk = this.allowed(S, q, e); for (const b of Bk) if (b <= l && b >= q.s - .05) { tgt = b; break; } if (tgt < 0) tgt = Math.min(l, S.i === 0 && c.trennung && e.kind === 'plat' ? Math.max(q.s, Bk[0]) : Bk[Bk.length - 1] - PITCH); if (tgt >= 0 && Math.abs(q.s - tgt) < .06 && Bk.some(b => Math.abs(b - tgt) < .03)) { q.dock = true; q.s = tgt; q.v = 0; q.open = this.t; if (q.creep) { q.creep = 0; q.phase = 1; } else q.phase = 0; continue; } }
@@ -293,9 +348,9 @@ class Sim {
           while (D < 7 && h++ < 6) {
             const nx = cur === goalE ? null : this.nextE(S, q, cur); const node = cur.t;
             if (!nx) { if (cur.kind !== 'acc') d = Math.min(d, D - .3); break; }
-            if (nx.kind === 'acc' && !this.launchOk(S, nx.sec, q)) { d = Math.min(d, D - .2); break; }
-            if (g.inn[node].length > 1) { const L = S.lock[node]; if (L && L !== q) { d = Math.min(d, D - 1.6); break; } if (!L) { if (D < 2.6) S.lock[node] = q; } }
-            for (const f of g.out[node]) { const W = S.V[f.i], l = W[W.length - 1]; if (l && l !== q && (f === nx || l.s < 2.5)) d = Math.min(d, D + l.s - PITCH); }
+            if (nx.kind === 'acc' && !this.launchOk(S, nx.sec, q)) { if (D - .2 < d) { d = D - .2; q.why = this.lw; } break; }
+            if (g.inn[node].length > 1) { const L = S.lock[node]; if (L && L !== q) { if (D - 1.6 < d) { d = D - 1.6; q.why = 'weiche'; q.vor = L; } break; } if (!L) { if (D < 2.6) { S.lock[node] = q; if (S.nutz) { S.nutz.push(node); if (S.nutz.length > 9) S.nutz.shift(); } else S.nutz = [node]; } } }
+            for (const f of g.out[node]) { const W = S.V[f.i], l = W[W.length - 1]; if (l && l !== q && (f === nx || l.s < 2.5) && D + l.s - PITCH < d) { d = D + l.s - PITCH; q.why = 'vor'; q.vor = l; } }
             D += nx.L; cur = nx;
           }
         }
@@ -321,11 +376,12 @@ class Sim {
     const f = S.g.nxt[q.goal][cur.i]; if (f && f.kind === 'plat' && S.g.type !== 'term' && this.c.schutz) { const V = S.V[f.i], l = V[V.length - 1]; if (l && l.s < 3.4 || V.length > S.nb + 1) return S.g.out[cur.t].find(e => e !== f); } return f; }
   ahead(S, q, n) { // liegt Weiche n noch vor q?
     if (q.st !== S.i || !q.e) return false; let e = q.e, D = e.L - q.s, h = 0; const G = S.g.by[S.g.goals[q.goal]]; while (e && h++ < 6 && D < 4) { if (e.t === n) return true; if (e === G) return false; e = this.nextE(S, q, e); if (e) D += e.L; } return false; }
-  launchOk(S, a, q) { const k = S.arm[a], r = this.R[k]; if (r.stop) return false; if (this.t - S.last[a] < r.h * (r.vn / r.v) - .25) return false; const up = SEC[k].a === S.i, bal = (r.up.length - r.dn.length) * (up ? 1 : -1); if (bal >= this.c.symmetrie) { r.sym = this.t; r.symUp = up; if (!this.c.schutz || S.mov < 14 || bal >= this.c.symmetrie + 3) return false; if (S.V[S.g.by['acc' + a].i].length === 0) this.symEx = (this.symEx || 0) + 1; } return true; }
+  launchOk(S, a, q) { const k = S.arm[a], r = this.R[k]; if (this.leit > this.t) { this.lw = 'leit'; return false; } if (r.zu > this.t && !r.frei.has(q)) { this.lw = 'zu'; return false; } if (r.stop) { this.lw = 'seil'; return false; } if (this.t - S.last[a] < r.h * (r.vn / r.v) - .25) { this.lw = 'takt'; return false; } this.lw = 'sym'; const up = SEC[k].a === S.i, bal = (r.up.length - r.dn.length) * (up ? 1 : -1); if (bal >= this.c.symmetrie) { r.sym = this.t; r.symUp = up; if (!this.c.schutz || S.mov < 14 || bal >= this.c.symmetrie + 3) return false; if (S.V[S.g.by['acc' + a].i].length === 0) this.symEx = (this.symEx || 0) + 1; } return true; }
   board(S, q) { // Gäste zusteigen lassen
     const c = this.c; let n = 0; if (!S.q.length) return 0;
     for (let j = 0; j < S.q.length; j++) {
       const g = S.q[j]; if (q.n + g.n > c.plaetze) continue;
+      if (this.R.some(r => r.zu > this.t) && this.zu(S.i, g.d)) continue; // Ziel gesperrt
       if (S.i === 0 && c.trennung && grp(g.d) !== q.grp) continue; // falscher Einstiegsplatz
       if (q.stops.length) { if (q.stops[0] !== g.d) continue; } // eine Gondel, ein Ziel
       else if ((S.mov < 10 || S.g.type !== 'term') && !this.admit(S.i, g.d)) continue;
@@ -335,11 +391,11 @@ class Sim {
     return n;
   }
   dwell(S, q, e, j) {
-    const c = this.c, t = this.t;
+    const c = this.c, t = this.t; if (q.hold > t || this.leit > t) return; if (q.leerweg) { q.leerweg = 0; if (!q.n) { this.go(q, S.i === 0 ? 1 + 2 * (q.grp || 0) : 0); return; } }
     if (q.phase === 0) { // Aussteigen
       const out = q.pax.filter(g => g.d === S.i || S.g.type === 'term'); if (!q.k0) q.k0 = t; const T = c.tuerzeit + out.reduce((a, g) => a + g.n, 0) * c.einstieg;
       if (out.length && t - q.open < T) return;
-      for (const g of out) { g.ta = t; this.done.push(g); q.n -= g.n; this.aboard -= g.n; } q.pax = q.pax.filter(g => !out.includes(g)); q.stops = q.stops.filter(s => s !== S.i);
+      for (const g of out) { g.ta = t; this.done.push(g); q.n -= g.n; this.aboard -= g.n; if (g.ziel !== undefined) { S.q.push({ id: g.id, o: S.i, d: g.ziel, n: g.n, t, tb: -1, ta: -1 }); S.wait += g.n; this.waitN += g.n; this.extra = (this.extra || 0) + g.n; } } q.pax = q.pax.filter(g => !out.includes(g)); q.stops = q.stops.filter(s => s !== S.i);
       if (e.kind === 'unl') { q.dock = false; q.goal = 'plat'; q.mode = 'idle'; q.phase = 9; this.setDest(q, S.i); return; }
       q.phase = 1; q.tf = q.n ? t : -1; q.ready = t;
       if (!q.n && q.dest !== S.i) this.setDest(q, S.i); q.mode = 'idle';
@@ -369,21 +425,21 @@ class Sim {
     const sup = [0, 0, 0, 0, 0, 0], inb = [0, 0, 0, 0, 0, 0], here = [0, 0, 0, 0, 0, 0]; for (const q of N) { if (q.mode === 'board' && q.dock) { continue; } if (q.dest >= 0) { inb[q.dest]++; if (q.st === q.dest) here[q.dest]++; } }
     for (let i = 0; i < 6; i++) {
       const S = this.S[i], w = {}; for (const g of S.q) w[g.d] = (w[g.d] || 0) + g.n; let D = 0; for (const d in w) D += Math.ceil(w[d] / (c.plaetze * .9)); S.D = D;
-      const lead = 420, f = c.voraus ? c.voraus * rate(c, i, Math.min(this.t + lead / 2, c.bis * 3600 - 1)) * lead / (c.plaetze * .6) : 0; S.base = Math.max(1, Math.min(f, S.g.type === 'term' ? 25 : 14)); need[i] = D + S.base - inb[i]; free[i] = S.cap - inb[i]; }
+      const lead = 420, f = c.voraus ? c.voraus * rate(c, i, Math.min(this.t + lead / 2, c.bis * 3600 - 1)) * lead / (c.plaetze * .6) : 0; S.base = Math.max(1, Math.min(f, S.g.type === 'term' ? 25 : 14)); need[i] = (i ? Math.min(D, 2 * S.nb) : D) + S.base - inb[i]; /* mehr Leerkabinen, als die Station abfertigen kann, verstopfen sie nur */ free[i] = S.cap - inb[i]; }
     for (let i = 0; i < 6; i++) { // Station: Kabinen aus der Garage holen, Bahnsteig räumen
       const S = this.S[i], pe = S.g.by.plat; if (S.g.type !== 'term') {
         const tp = this.toPlat(S); let id = this.idleAt(S);
         const co = N.filter(q => q.st === i && q.goal === 'plat' && !q.dock), ce = co.filter(q => !q.n).length;
         if (S.D > id.length + ce && tp < S.nb) this.pull(S, 'plat'); else if (S.D === 0 && tp === 0) this.pull(S, 'plat');
         let ex = tp >= S.nb ? id.length : id.length - Math.max(1, S.D); if (co.length > ce || tp > 1) for (const q of id) { if (ex-- <= 0) break; if (S.D >= id.length && tp <= S.nb) break; q.cmd = -1; }
-      } else if (here[i] > S.cap || (here[i] >= S.cap && inb[i] > here[i])) { const id = this.idleAt(S), q = id[0]; const jam = here[i] > S.cap + 2; if (q && (S.D < id.length || jam)) { const b = this.pick(i); if (this.admit(i, b) || jam) { q.cmd = b; need[b]--; } } }
+      } else if (here[i] > S.cap || (here[i] >= S.cap && inb[i] > here[i])) { const id = this.idleAt(S), q = id[0]; const jam = here[i] > S.cap + 2; if (q && (S.D < id.length || jam)) { const b = this.pick(i); if (this.admitL(i, b) || jam) { q.cmd = b; need[b]--; } } }
     }
     // Leerfahrten: Bedarf aus der nächsten Station mit Überschuss decken
     for (let i = 0; i < 6; i++) if (this.S[i].mov > 16) need[i] = Math.min(0, need[i]);
     const ord = [0, 1, 2, 3, 4, 5].sort((a, b) => need[b] - need[a]);
-    for (const i of ord) { let g = 0; while (need[i] > .5 && g++ < 6) { let b = -1, dd = 1e9; for (let j = 0; j < 6; j++) if (j !== i && need[j] < -.5 && this.has(j) && this.dist(i, j) < dd && this.admit(j, i)) { dd = this.dist(i, j); b = j; } if (b < 0) break; if (!this.send(b, i)) break; need[b]++; need[i]--; } }
+    for (const i of ord) { let g = 0; while (need[i] > .5 && g++ < 6) { let b = -1, dd = 1e9; for (let j = 0; j < 6; j++) if (j !== i && need[j] < -.5 && this.has(j) && this.dist(i, j) < dd && this.admitL(j, i)) { dd = this.dist(i, j); b = j; } if (b < 0) break; if (!this.send(b, i)) break; need[b]++; need[i]--; } }
     // Symmetrie: wartet eine Einkupplung, schickt die Gegenseite eine leere Kabine
-    for (const r of this.R) if (r.sym && this.t - r.sym < 6) { const from = r.symUp ? SEC[r.k].b : SEC[r.k].a, to = r.symUp ? SEC[r.k].a : SEC[r.k].b; const C = r.symUp ? [from, 4, 5, 3, 2].filter(x => x >= SEC[r.k].b && this.side(r.k, x)) : [from, to === 3 ? 2 : from, 1, 0].filter(x => !this.side(r.k, x)); if (this.pend[r.k][r.symUp ? 'dn' : 'up'] < 2) for (const j of C) if (this.has(j) && this.S[j].D < 2 && this.admit(j, to) && this.send(j, this.best(r.k, !r.symUp))) break; }
+    for (const r of this.R) if (r.sym && this.t - r.sym < 6) { const from = r.symUp ? SEC[r.k].b : SEC[r.k].a, to = r.symUp ? SEC[r.k].a : SEC[r.k].b; const C = r.symUp ? [from, 4, 5, 3, 2].filter(x => x >= SEC[r.k].b && this.side(r.k, x)) : [from, to === 3 ? 2 : from, 1, 0].filter(x => !this.side(r.k, x)); if (this.pend[r.k][r.symUp ? 'dn' : 'up'] < 2) for (const j of C) if (this.has(j) && this.S[j].D < 2 && this.admitL(j, to) && this.send(j, this.best(r.k, !r.symUp))) break; }
   }
   side(k, i) { return i !== SEC[k].a && (i === SEC[k].b || NEXT[SEC[k].a][i] === k); }
   best(k, up) { let b = -1, s = -1e9; for (let j = 0; j < 6; j++) if (this.side(k, j) === up) { const r = this.need[j] * 3 + Math.min(4, this.free[j]) - this.dist(up ? SEC[k].b : SEC[k].a, j) / 200; if (r > s) { s = r; b = j; } } return b; }
@@ -397,9 +453,9 @@ class Sim {
     const D = this.done, W = [], T = []; let p = 0, tw = 0, tt = 0, l5 = 0; const add = (g, w) => { for (let i = 0; i < g.n; i++) W.push(w); p += g.n; tw += g.n * w; if (w > 300) l5 += g.n; };
     for (const g of D) { add(g, g.tb - g.t); tt += g.n * (g.ta - g.t); } const served = p; for (const q of this.cab) for (const g of q.pax) add(g, g.tb - g.t); for (const S of this.S) for (const g of S.q) add(g, this.t - g.t);
     W.sort((a, b) => a - b); const kWh = this.R.reduce((a, r) => a + r.kWh, 0);
-    return { gaeste: p, bedient: served, offen: this.waitN, warten: tw / p, p95: W[Math.floor(W.length * .95)] || 0, ueber5: l5 / p, reise: tt / served, kWh, kWhGast: kWh / served, leer: this.kmLeer / this.km, km: this.km, last: this.pkm / (this.km - this.kmLeer), halt: this.R.map(r => r.stopSum), haltN: this.ereig.length, blkN: this.blk.n, blkS: this.blk.s, blkWo: this.blk.wo, blkG: this.blk.grund, pphUp: this.R.map(r => r.pUp), nUp: this.R.map(r => r.nUp) };
+    return { gaeste: p, bedient: served, offen: this.waitN, warten: tw / p, p95: W[Math.floor(W.length * .95)] || 0, ueber5: l5 / p, reise: tt / served, kWh, kWhGast: kWh / served, leer: this.kmLeer / this.km, km: this.km, last: this.pkm / (this.km - this.kmLeer), halt: this.R.map(r => r.stopSum), haltN: this.ereig.length, blkN: this.blk.n, blkS: this.blk.s, blkWo: this.blk.wo, blkG: this.blk.grund, blkGs: this.blk.gs, faelle: this.faelle.filter(f => f.t > 0).length, hand: this.handN || 0, pphUp: this.R.map(r => r.pUp), nUp: this.R.map(r => r.nUp) };
   }
 }
-root.FX = { Sim, SEC, STN, NEXT, DEFAULTS, TAGE, PITCH, PX, ARM, mid, segnes, term, rate, other };
+root.FX = { Sim, FAELLE, GRUND, SEC, STN, NEXT, DEFAULTS, TAGE, PITCH, PX, ARM, mid, segnes, term, rate, other };
 if (typeof module !== 'undefined') module.exports = root.FX;
 })(typeof self !== 'undefined' ? self : globalThis);
